@@ -3,8 +3,7 @@
 /* colors are sampled from the hero photo: arena dark, chap yellow, chalk vest */
 :root{--arena:#0f1114;--chap:#e9b72f;--chalk:#f6f3ec;--edge:clamp(20px,4vw,64px)}
 *{box-sizing:border-box;margin:0}
-html{scroll-behavior:smooth}
-body{overflow-x:clip;background:var(--arena);color:var(--chalk);font:500 1.0625rem/1.5 "Instrument Sans",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+body{background:var(--arena);color:var(--chalk);font:500 1.0625rem/1.5 "Instrument Sans",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
 a{color:inherit;text-decoration:none}
 :focus-visible{outline:3px solid var(--chap);outline-offset:4px}
 
@@ -19,8 +18,11 @@ nav a:hover{color:var(--chap)}
 
 /* ---- the ride ---- */
 .ride,.story,.record{overflow-x:clip}
-.stage{position:relative;height:100svh;min-height:560px;overflow:hidden;--w:max(100vw,150svh)}
-.shot{position:absolute;left:50%;top:0;width:var(--w);aspect-ratio:3/2;margin-left:calc(var(--w)*-.5);margin-top:calc((100svh - var(--w)/1.5)*.62);transform-origin:46% 55%;will-change:transform}
+/* with motion on, the ride is a tall section and the stage sticks (steadier on iPhone than a scripted pin) */
+.moving .ride{height:340svh}
+.scene{position:absolute;inset:0;transform-origin:50% 60%;will-change:transform}
+.stage{position:sticky;top:0;height:100svh;min-height:560px;overflow:hidden;--w:max(100vw,150svh)}
+.shot{position:absolute;left:50%;top:0;width:var(--w);aspect-ratio:3/2;margin-left:calc(var(--w)*-.5);margin-top:calc((100svh - var(--w)/1.5)*.62);}
 .shot img{display:block;width:100%;height:100%}
 .big{position:absolute;inset:0 0 auto;text-align:center;font:400 27.4vw/.8 "League Gothic",Impact,sans-serif;white-space:nowrap}
 .word{top:7svh;font-size:min(27.4vw,78svh)}
@@ -41,6 +43,7 @@ nav a:hover{color:var(--chap)}
 h2{font:400 clamp(3.2rem,5.6vw,6rem)/.92 "League Gothic",Impact,sans-serif;text-wrap:balance}
 .story img{display:block;width:100%;height:auto}
 .story p{max-width:42ch;margin-top:22px}
+p{text-wrap:pretty}
 figcaption{margin-top:10px;font-size:.9rem}
 section[id],footer{scroll-margin-top:60px}
 
@@ -95,21 +98,28 @@ footer small{display:block;margin-top:90px;font-size:.8125rem;opacity:.75}
   .burger i{display:block;width:28px;height:2.5px;background:var(--chalk);transition:transform .25s}
   .open .burger i:first-child{transform:translateY(5.25px) rotate(45deg)}
   .open .burger i:last-child{transform:translateY(-5.25px) rotate(-45deg)}
-  .bar{padding-block:12px}
+  .bar{padding-block:12px;transition:background .3s,transform .3s}
+  .bar.scrolled{background:rgb(15 17 20/.94);backdrop-filter:none;-webkit-backdrop-filter:none}
+  .bar.away:not(.open){transform:translateY(-100%)}
+  .bar.open{background:none}
   .bar.open{backdrop-filter:none;-webkit-backdrop-filter:none}
   nav{position:fixed;inset:0;height:100dvh;flex-direction:column;align-items:flex-start;justify-content:flex-end;gap:14px;padding:100px var(--edge) 48px;background:var(--arena);visibility:hidden;opacity:0;transition:opacity .25s,visibility .25s}
   .open nav{visibility:visible;opacity:1}
   nav a{font:400 3.6rem/1 "League Gothic",Impact,sans-serif}
-  .stage{--w:215vw}
-  .shot{margin-top:22svh;-webkit-mask-image:linear-gradient(transparent,#000 14%,#000 84%,transparent);mask-image:linear-gradient(transparent,#000 14%,#000 84%,transparent)}
-  .word{top:15svh;font-size:27vw;transform:scaleY(1.9);transform-origin:50% 0}
-  .score{top:12svh;margin:0;padding:0;text-align:center;font-size:78vw}
-  .partner{bottom:26px;font-size:1.0625rem;padding:15px 20px}
-  .who,.result{bottom:96px}
-  .clock{bottom:28px}
-  .who{font-size:1.1rem}
-  .result{font-size:2rem}
-  .stage small{left:var(--edge);transform:none;bottom:auto;top:66px;opacity:.8}
+  /* phone opening: whole horse in frame, anchored to the bottom, type stacked above it */
+  .stage{--w:180vw;--top:calc(100svh - 120vw)}
+  .shot{margin-top:0;top:var(--top);margin-left:calc(var(--w)*-.54)}
+  .shot.back::after{content:"";position:absolute;inset:-1px;background:linear-gradient(var(--arena),rgb(15 17 20/.35) 24%,transparent 40%,transparent 72%,var(--arena))}
+  .shade{display:none}
+  .word{top:max(100px,calc(var(--top) - 26px));font-size:27vw;transform:scaleY(1.9);transform-origin:50% 0}
+  .score{top:max(104px,calc(var(--top) - 76px));margin:0;padding:0;text-align:center;font-size:64vw}
+  .who,.result{bottom:auto;top:max(68px,calc(var(--top) - 60px));left:0;right:0;text-align:center}
+  .who br,.result br{display:none}
+  .who{font-size:min(4vw,1.0625rem)}
+  .result{top:max(66px,calc(var(--top) - 118px));font-size:1.8rem}
+  .partner{bottom:22px;font-size:1.0625rem;padding:15px 20px}
+  .clock{bottom:24px}
+  .stage small{display:none}
   .day ol{display:block}
   .day li b{font-size:8.5rem}
   .origin,.family{display:block}
@@ -118,14 +128,15 @@ footer small{display:block;margin-top:90px;font-size:.8125rem;opacity:.75}
   .family{padding-block:88px}
   .family figure{margin-top:40px}
   .family .text{padding-right:0}
-  .with-kelly img{aspect-ratio:4/3}
+  .with-kelly img{aspect-ratio:581/441}
   .nfr,.wins{display:block}
   .money{font-size:35vw;margin-block:32px 24px}
   .season p:last-child{font-size:1.15rem}
   .nfr img{min-height:0;height:auto}
   .nfr h2{font-size:3.2rem}
   .nfr .text{padding:44px var(--edge) 60px}
-  .wins figure,.wins>p{margin-top:36px}
+  .wins{padding-block:56px 72px}
+  .wins figure+figure,.wins>p{margin-top:36px}
   .wins img{height:auto;aspect-ratio:5/4}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
