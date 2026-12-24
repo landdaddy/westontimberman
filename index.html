@@ -6,82 +6,119 @@
 <title>Weston Timberman | PRCA Bareback Rider</title>
 <meta name="description" content="Weston Timberman is a PRCA bareback rider from Columbus, Montana. See his story and what a sponsorship includes.">
 <meta name="robots" content="noindex">
+<link rel="preload" href="img/hero-cut.webp" as="image">
 <link rel="preload" href="fonts/LeagueGothic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <header class="bar" id="bar">
-  <a class="name" href="#top">Weston Timberman</a>
+  <a class="name" href="#top">WT</a>
   <nav id="menu" aria-label="Main">
-    <a href="#story">His story</a>
-    <a href="#contact">Contact</a>
+    <a href="#story">Story</a>
+    <a href="#record">Record</a>
+    <a href="#contact">Partner</a>
   </nav>
   <button class="burger" id="burger" aria-expanded="false" aria-controls="menu" aria-label="Open menu"><i></i><i></i></button>
 </header>
 
 <main id="top">
-  <section class="hero">
-    <img src="img/hero.jpg" width="2100" height="1400" fetchpriority="high"
-      alt="Weston Timberman leans back on the bucking horse Drunk Bunny at the National Finals Rodeo, his name on the big screen above a full arena.">
-    <div class="copy">
-      <h1><span>First ride at the NFR.</span> <span>First place.</span></h1>
-      <p>Weston Timberman, bareback rider from Columbus, Montana. He opened the 2024 National Finals Rodeo with 87 points and won the round.</p>
-      <a class="cta" href="#contact">Partner with Weston</a>
+  <!-- The ride: photo at the back, type in the middle, horse and rider cut out in front -->
+  <section class="ride" id="ride">
+    <div class="stage">
+      <div class="shot back"><img src="img/hero.jpg" width="2100" height="1400" fetchpriority="high" alt="Weston Timberman on the bucking horse Drunk Bunny at the 2024 National Finals Rodeo, in front of a full arena."></div>
+      <h1 class="big word" aria-label="Weston Timberman"><span aria-hidden="true">T</span><span aria-hidden="true">I</span><span aria-hidden="true">M</span><span aria-hidden="true">B</span><span aria-hidden="true">E</span><span aria-hidden="true">R</span><span aria-hidden="true">M</span><span aria-hidden="true">A</span><span aria-hidden="true">N</span></h1>
+      <p class="big score" aria-hidden="true">87</p>
+      <div class="shot front" aria-hidden="true"><img src="img/hero-cut.webp" width="2100" height="1400" alt=""></div>
+      <div class="shade"></div>
+      <p class="who">PRCA bareback<br>Columbus, Montana</p>
+      <p class="result">First ride at the NFR.<br>Won the round.</p>
+      <a class="cta partner" href="#contact">Partner with Weston</a>
+      <p class="clock" aria-hidden="true"><span id="clock">0.00</span></p>
+      <small>Photo: Alexis Cady / PRCA</small>
     </div>
-    <small>Photo: Alexis Cady / PRCA</small>
   </section>
 
   <section class="story" id="story">
     <div class="origin">
-      <img src="img/outside.jpg" width="1709" height="1212" loading="lazy" alt="Weston in a black hat and brown leather jacket, standing in front of a rock face.">
+      <div class="crop"><img src="img/outside.jpg" width="1709" height="1212" loading="lazy" alt="Weston in a black hat and brown leather jacket, standing in front of a rock face."></div>
       <div class="text">
-        <h2>He was born into this.</h2>
-        <p>Weston was born in 2004, the same year his uncle Kelly won the world bareback title. He grew up in Columbus, Montana, watching his family ride.</p>
-        <blockquote>“It’s all I ever wanted to be.”</blockquote>
+        <h2>Columbus, Montana</h2>
+        <p>Born in 2004, the year his uncle Kelly won the world. Bareback was the only event he ever cared about.</p>
       </div>
     </div>
 
     <div class="family">
       <div class="text">
-        <h2>Three generations. One event.</h2>
+        <h2>Third generation</h2>
         <ul>
-          <li><b>Lonnie</b> Grandfather. Rode bareback horses first.</li>
-          <li><b>Kelly</b> Uncle. 2004 world champion, seven trips to the NFR.</li>
-          <li><b>Chris</b> Father. Won the 2006 National Circuit Finals.</li>
-          <li><b>Weston</b> National college champion in 2023 and again in 2024.</li>
+          <li><b>Lonnie</b> Grandfather</li>
+          <li><b>Kelly</b> Uncle. 2004 world champion.</li>
+          <li><b>Chris</b> Father. 2006 national circuit champion.</li>
+          <li><b>Weston</b> College national champion, 2023 and 2024.</li>
         </ul>
       </div>
       <figure class="with-kelly">
-        <img src="img/kelly.jpg" width="581" height="441" loading="lazy" alt="Kelly and Weston side by side in cowboy hats. Weston gives a thumbs up with a cast on his arm.">
+        <div class="crop"><img src="img/kelly.jpg" width="581" height="441" loading="lazy" alt="Kelly and Weston side by side in cowboy hats. Weston gives a thumbs up with a cast on his arm."></div>
         <figcaption>Kelly and Weston</figcaption>
       </figure>
       <figure class="titles">
-        <img src="img/clarendon.jpg" width="1170" height="1553" loading="lazy" alt="Weston and teammate Wacey Schalla with saddles, plaques and a bareback riding champion check.">
-        <figcaption>College finals, 2024, with teammate Wacey Schalla</figcaption>
+        <div class="crop"><img src="img/clarendon.jpg" width="1170" height="1553" loading="lazy" alt="Weston and teammate Wacey Schalla with saddles, plaques and a bareback riding champion check."></div>
+        <figcaption>College finals, 2024, with Wacey Schalla</figcaption>
       </figure>
     </div>
 
     <div class="day">
-      <img src="img/rig.jpg" width="1662" height="1247" loading="lazy" alt="Weston standing beside his black pickup and truck camper.">
+      <h2>July 4, 2024. Three rodeos.</h2>
+      <ol>
+        <li><b data-to="81.5">81.5</b> Red Lodge, Montana</li>
+        <li><b data-to="79">79</b> Cody, Wyoming</li>
+        <li><b data-to="85">85</b> Livingston, Montana. Second place.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="record" id="record">
+    <div class="season">
+      <h2>2024 season</h2>
+      <p class="money" data-to="292509" data-pre="$">$292,509</p>
+      <p>Rookie of the Year. 7th in the world. 12 wins.</p>
+    </div>
+
+    <div class="nfr">
+      <div class="crop"><img src="img/nfr.jpg" width="1600" height="1067" loading="lazy" alt="Weston riding a paint bucking horse at the National Finals Rodeo, his name and hometown on the scoreboard behind him."></div>
       <div class="text">
-        <h2>Three rodeos in one day.</h2>
-        <p>Most of the summer, Weston travels by truck and camper. On July 4, 2024, he needed a plane.</p>
-        <ol>
-          <li><b>Red Lodge, Montana</b> 81.5 points. Three points out of the money.</li>
-          <li><b>Cody, Wyoming</b> 79 points. First rider out.</li>
-          <li><b>Livingston, Montana</b> 85 points. Second place and $5,000.</li>
-        </ol>
-        <p>Then he started the 10-hour drive to Calgary.</p>
+        <h2>National Finals</h2>
+        <ul>
+          <li><b>1st</b> Round 1</li>
+          <li><b>6 of 10</b> rounds in the money</li>
+          <li><b>4th</b> in the average</li>
+          <li><b>$138,410</b> in ten nights</li>
+        </ul>
       </div>
+    </div>
+
+    <div class="wins">
+      <figure>
+        <div class="crop"><img src="img/pendleton.jpg" width="1609" height="1287" loading="lazy" alt="Weston riding a bucking horse in the dust at the Pendleton Round-Up, with bunting and a full crowd behind."></div>
+        <figcaption><b>Pendleton Round-Up</b> 2024 champion. 89 points.</figcaption>
+      </figure>
+      <figure>
+        <div class="crop"><img src="img/ponoka.jpg" width="1280" height="854" loading="lazy" alt="Weston riding a chestnut bucking horse at the Ponoka Stampede in Alberta."></div>
+        <figcaption><b>Ponoka Stampede</b> 2024 champion.</figcaption>
+      </figure>
+      <p><b>2026 wins</b> Montana Circuit Finals, Corpus Christi, Redding, Santa Maria.</p>
     </div>
   </section>
 </main>
 
 <footer id="contact">
-  <h2>Put your name on the next ride.</h2>
-  <a class="cta" href="https://www.instagram.com/westontimberman/">Message Weston on Instagram</a>
-  <small>Photos: Alexis Cady / PRCA; Amy Lynn Nelson / Billings Gazette; John Letasky / 406 MT Sports; Oil City News, submitted.</small>
+  <h2>Partner with Weston</h2>
+  <a class="cta" href="https://www.instagram.com/westontimberman/">Message him on Instagram</a>
+  <small>Photos: Alexis Cady / PRCA; Amy Lynn Nelson / Billings Gazette; Oil City News, submitted; Hillary Maybery; Jackie Jensen; Covy Moore.</small>
 </footer>
+<script src="js/gsap.min.js"></script>
+<script src="js/ScrollTrigger.min.js"></script>
+<script src="motion.js"></script>
 <script src="menu.js"></script>
 </body>
 </html>
