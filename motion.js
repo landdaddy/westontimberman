@@ -4,31 +4,30 @@ const mm = gsap.matchMedia();
 const fmt = (n, dec, pre) => pre + n.toLocaleString('en-US', { minimumFractionDigits: dec, maximumFractionDigits: dec });
 
 // Everything is readable without motion; animation only runs for people who allow it.
-mm.add({ ok: '(prefers-reduced-motion: no-preference)', phone: '(max-width: 820px)' }, ctx => {
-  const { ok, phone } = ctx.conditions;
-  if (!ok) return;
+mm.add('(prefers-reduced-motion: no-preference)', () => {
+  // The opening is deliberately still. Everything below it eases in, the same on phones and desktop.
+  const rise = (els, trigger, stagger = 0) => gsap.from(els, {
+    y: 36, opacity: 0, duration: 1.1, ease: 'power3.out', stagger, scrollTrigger: { trigger, start: 'clamp(top 90%)' }
+  });
+  gsap.utils.toArray('main h2, footer h2, .origin p, .season p:last-child, .wins figcaption, .wins > p')
+    .forEach(el => rise(el, el));
+  gsap.utils.toArray('.family li, .day li, .nfr li, .offer .text li').forEach(li => rise(li, li));
+  gsap.utils.toArray('.backers p').forEach(p => rise(p.children, p, .08));
 
-  // The opening is deliberately still.
-  // Headlines wipe up. Phones never hide text behind an animation.
-  if (!phone) gsap.utils.toArray('main h2, footer h2').forEach(h => gsap.from(h, {
-    clipPath: 'inset(0 0 100% 0)', yPercent: 60, duration: 1.1, ease: 'expo.out', scrollTrigger: { trigger: h, start: 'top 96%' }
-  }));
-
-  // Photos open like a gate, then drift
-  gsap.utils.toArray('.crop').forEach((c, i) => {
+  // Photos settle into place, then drift with the scroll
+  gsap.utils.toArray('.crop').forEach(c => {
     const img = c.querySelector('img');
-    if (!phone) gsap.from(c, { clipPath: i % 2 ? 'inset(0 0 0 100%)' : 'inset(0 100% 0 0)', duration: 1.3, ease: 'expo.inOut', scrollTrigger: { trigger: c, start: 'top 80%' } });
-    if (!c.matches('.still')) gsap.fromTo(img, { scale: 1.14, yPercent: -4 }, { scale: 1.14, yPercent: 4, ease: 'none', scrollTrigger: { trigger: c, start: 'top bottom', end: 'bottom top', scrub: true } });
+    gsap.from(c, { opacity: 0, y: 48, duration: 1.3, ease: 'power3.out', scrollTrigger: { trigger: c, start: 'top 92%' } });
+    if (!c.matches('.still')) gsap.fromTo(img, { scale: 1.12, yPercent: -4 }, { scale: 1.12, yPercent: 4, ease: 'none', scrollTrigger: { trigger: c, start: 'top bottom', end: 'bottom top', scrub: true } });
   });
 
-  if (!phone) gsap.utils.toArray('.family ul, .nfr ul').forEach(ul => gsap.from(ul.children, {
-    x: 60, opacity: 0, duration: .9, stagger: .1, ease: 'expo.out', scrollTrigger: { trigger: ul, start: 'top 95%' }
-  }));
+  // Tags land on his gear one at a time
+  if (document.querySelector('.rider')) gsap.from('.rider li', { opacity: 0, x: 24, duration: .8, ease: 'power3.out', stagger: .15, scrollTrigger: { trigger: '.rider', start: 'top 55%' } });
 
-  // Numbers run up (phones show the real figure straight away)
-  if (!phone) gsap.utils.toArray('[data-to]').forEach(el => {
-    const to = +el.dataset.to, dec = (el.dataset.to.split('.')[1] || '').length, pre = el.dataset.pre || '', o = { v: 0 };
-    gsap.to(o, { v: to, duration: 1.8, ease: 'expo.out', onUpdate: () => { el.textContent = fmt(o.v, dec, pre); }, scrollTrigger: { trigger: el, start: 'top bottom' } });
+  // Numbers run up
+  gsap.utils.toArray('[data-to]').forEach(el => {
+    const to = +el.dataset.to, dec = (el.dataset.to.split('.')[1] || '').length, pre = el.dataset.pre || '', o = { v: to * .6 };
+    gsap.to(o, { v: to, duration: 1.6, ease: 'power3.out', onUpdate: () => { el.textContent = fmt(o.v, dec, pre); }, scrollTrigger: { trigger: el, start: 'top 95%' } });
   });
 }, document.body);
 document.fonts.ready.then(() => ScrollTrigger.refresh());
