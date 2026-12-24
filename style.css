@@ -16,28 +16,18 @@ nav a:hover{color:var(--chap)}
 .cta:hover{background:var(--chalk)}
 .burger{display:none}
 
-/* ---- the ride ---- */
-.ride,.story,.record{overflow-x:clip}
-/* with motion on, the ride is a tall section and the stage sticks (steadier on iPhone than a scripted pin) */
-.moving .ride{height:340svh}
-.scene{position:absolute;inset:0;transform-origin:50% 60%;will-change:transform}
-.stage{position:sticky;top:0;height:100svh;min-height:560px;overflow:hidden;--w:max(100vw,150svh)}
-.shot{position:absolute;left:50%;top:0;width:var(--w);aspect-ratio:3/2;margin-left:calc(var(--w)*-.5);margin-top:calc((100svh - var(--w)/1.5)*.62);}
+/* ---- the opening: one still screen ---- */
+.story,.record{overflow-x:clip}
+.stage{position:relative;height:100svh;min-height:560px;overflow:hidden;--w:max(100vw,150svh)}
+.shot{position:absolute;left:50%;top:0;width:var(--w);aspect-ratio:3/2;margin-left:calc(var(--w)*-.5);margin-top:calc((100svh - var(--w)/1.5)*.62)}
 .shot img{display:block;width:100%;height:100%}
-.big{position:absolute;inset:0 0 auto;text-align:center;font:400 27.4vw/.8 "League Gothic",Impact,sans-serif;white-space:nowrap}
-.word{top:7svh;font-size:min(27.4vw,78svh)}
-.word span{display:inline-block;will-change:transform}
-.score{top:41%;margin-top:-.4em;padding-left:var(--edge);text-align:left;font-size:min(41vw,76svh);color:var(--chap);opacity:0;will-change:transform}
+.word{position:absolute;inset:7svh 0 auto;text-align:center;font:400 min(27.4vw,78svh)/.8 "League Gothic",Impact,sans-serif;white-space:nowrap;text-transform:uppercase}
+.word span{display:block}
+.first{position:absolute;clip-path:inset(50%)} /* read aloud on desktop, shown on phones */
 .shade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(rgb(15 17 20/.55),transparent 22%,transparent 62%,rgb(15 17 20/.85))}
-.who,.result,.clock,.stage small{position:absolute;bottom:34px}
-.who,.result{left:var(--edge);font-size:1.25rem;line-height:1.35}
-.result{opacity:0;font:400 clamp(2.4rem,3.6vw,4rem)/1 "League Gothic",Impact,sans-serif}
-.clock{right:var(--edge);font:400 clamp(4.5rem,9vw,9rem)/.75 "League Gothic",Impact,sans-serif;color:var(--chap);opacity:0}
-.clock span{display:inline-block;min-width:1.75em;text-align:right}
-.stage small{left:50%;transform:translateX(-50%);font-size:.8125rem}
-/* the button stays put for the whole ride; the text sits above it */
+.who{position:absolute;left:var(--edge);bottom:112px;font-size:1.25rem;line-height:1.35}
 .partner{position:absolute;left:var(--edge);bottom:34px;font-size:1.125rem;padding:16px 26px}
-.who,.result{bottom:112px}
+.stage small{position:absolute;right:var(--edge);bottom:34px;font-size:.8125rem}
 .crop{overflow:hidden}
 
 h2{font:400 clamp(3.2rem,5.6vw,6rem)/.92 "League Gothic",Impact,sans-serif;text-wrap:balance}
@@ -106,19 +96,16 @@ footer small{display:block;margin-top:90px;font-size:.8125rem;opacity:.75}
   nav{position:fixed;inset:0;height:100dvh;flex-direction:column;align-items:flex-start;justify-content:flex-end;gap:14px;padding:100px var(--edge) 48px;background:var(--arena);visibility:hidden;opacity:0;transition:opacity .25s,visibility .25s}
   .open nav{visibility:visible;opacity:1}
   nav a{font:400 3.6rem/1 "League Gothic",Impact,sans-serif}
-  /* phone opening: whole horse in frame, anchored to the bottom, type stacked above it */
+  /* phone opening: full name stacked, whole horse in frame below it */
   .stage{--w:180vw;--top:calc(100svh - 120vw)}
   .shot{margin-top:0;top:var(--top);margin-left:calc(var(--w)*-.54)}
-  .shot.back::after{content:"";position:absolute;inset:-1px;background:linear-gradient(var(--arena),rgb(15 17 20/.35) 24%,transparent 40%,transparent 72%,var(--arena))}
+  .shot.back::after{content:"";position:absolute;inset:-1px;background:linear-gradient(var(--arena),rgb(15 17 20/.35) 24%,transparent 40%,transparent 50%,rgb(15 17 20/.82) 76%,var(--arena) 92%)}
   .shade{display:none}
-  .word{top:max(100px,calc(var(--top) - 26px));font-size:27vw;transform:scaleY(1.9);transform-origin:50% 0}
-  .score{top:max(104px,calc(var(--top) - 76px));margin:0;padding:0;text-align:center;font-size:64vw}
-  .who,.result{bottom:auto;top:max(68px,calc(var(--top) - 60px));left:0;right:0;text-align:center}
-  .who br,.result br{display:none}
-  .who{font-size:min(4vw,1.0625rem)}
-  .result{top:max(66px,calc(var(--top) - 118px));font-size:1.8rem}
+  .word{top:max(72px,calc(var(--top) - 27vw))}
+  .first{position:static;clip-path:none;font-size:40.5vw}
+  .last{font-size:27.4vw;margin-top:.06em}
+  .who{bottom:92px;font-size:1.0625rem}
   .partner{bottom:22px;font-size:1.0625rem;padding:15px 20px}
-  .clock{bottom:24px}
   .stage small{display:none}
   .day ol{display:block}
   .day li b{font-size:8.5rem}
