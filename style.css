@@ -125,12 +125,13 @@ footer small{display:block;margin-top:90px;font-size:.8125rem;opacity:.75}
   nav{position:fixed;inset:0;height:100dvh;flex-direction:column;align-items:flex-start;justify-content:flex-end;gap:14px;padding:100px var(--edge) 48px;background:var(--arena);visibility:hidden;opacity:0;transition:opacity .25s,visibility .25s}
   .open nav{visibility:visible;opacity:1}
   nav a{font-weight:500;font-size:2.4rem;line-height:1.15;letter-spacing:-.035em}
-  /* phone opening: full name stacked, whole horse in frame below it */
-  .stage{--w:180vw;--top:calc(100svh - 120vw)}
-  .shot{margin-top:0;top:var(--top);margin-left:calc(var(--w)*-.54)}
-  .shot.back::after{content:"";position:absolute;inset:-1px;background:linear-gradient(var(--arena),rgb(15 17 20/.35) 24%,transparent 40%,transparent 50%,rgb(15 17 20/.82) 76%,var(--arena) 92%)}
-  .shade{display:none}
-  .word{top:max(76px,calc(var(--top) - 13vw));font-size:18vw;text-align:left;padding-left:calc(var(--edge) - .05em)}
+  /* phone opening: the photo fills the screen, framed on the rider and the horse's head */
+  .stage{--w:max(150svh,840px,100vw)}
+  .shot{margin-top:0;margin-left:calc(var(--w)*-.425)}
+  /* dark behind the name, not over it */
+  .shot.back::after{content:"";position:absolute;inset:0;background:linear-gradient(rgb(15 17 20/.8),rgb(15 17 20/.66) 26%,transparent 46%)}
+  .shade{background:linear-gradient(transparent 58%,rgb(15 17 20/.88) 88%)}
+  .word{top:62px;font-size:18vw;text-align:left;padding-left:calc(var(--edge) - .05em)}
   .word span{display:block}
   .who{bottom:92px;font-size:1.0625rem}
   .partner{bottom:24px;font-size:1rem;padding:14px 20px}
