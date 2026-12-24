@@ -30,6 +30,34 @@ h1 span{display:block}
 /* on desktop the photographer's own watermark is visible in the photo */
 .hero small{display:none;font-size:.8125rem}
 
+h2{font:400 clamp(3.2rem,5.6vw,6rem)/.92 "League Gothic",Impact,sans-serif;text-wrap:balance}
+.story img{display:block;width:100%;height:auto}
+.story p{max-width:42ch;margin-top:22px}
+figcaption{margin-top:10px;font-size:.9rem}
+section[id],footer{scroll-margin-top:60px}
+
+.origin{display:grid;grid-template-columns:62fr 38fr;align-items:end}
+.origin img{height:min(100vh,56vw);object-fit:cover;object-position:60% 30%}
+.origin .text{padding:0 var(--edge) 64px clamp(28px,4vw,64px)}
+blockquote{margin-top:28px;font-size:1.6rem;line-height:1.35;color:var(--chap);max-width:26ch}
+
+.family{display:grid;grid-template-columns:1.1fr 1fr 1fr;align-items:end;gap:clamp(20px,2.4vw,40px);padding:clamp(80px,11vw,170px) var(--edge)}
+.family .text{padding-right:3vw}
+.family img{aspect-ratio:3/4;object-fit:cover}
+.with-kelly img{object-position:47% 50%}
+.story ul,.story ol{list-style:none;padding:0;margin-top:32px;max-width:560px}
+.story li{padding:14px 0;border-top:1px solid rgb(246 243 236/.22)}
+.story li b{display:block;font:400 2rem/1.1 "League Gothic",Impact,sans-serif}
+
+.day{display:grid;grid-template-columns:1fr 1fr;background:var(--chap);color:var(--arena)}
+.day img{height:100%;min-height:680px;object-fit:cover;object-position:45% 50%}
+.day .text{padding:clamp(56px,7vw,110px) var(--edge)}
+.day li{border-color:rgb(15 17 20/.35)}
+
+footer{padding:clamp(80px,11vw,170px) var(--edge) 36px}
+footer .cta{margin-top:28px}
+footer small{display:block;margin-top:90px;font-size:.8125rem;opacity:.75}
+
 @media (max-width:820px){
   .burger{display:grid;gap:8px;place-content:center;width:48px;height:48px;margin-right:-10px;background:none;border:0;position:relative;z-index:2;cursor:pointer}
   .burger i{display:block;width:28px;height:2.5px;background:var(--chalk);transition:transform .25s}
@@ -48,5 +76,14 @@ h1 span{display:block}
   .hero::after{height:130px}
   .copy p{margin:14px 0 20px}
   .hero small{display:block;padding:0 var(--edge) 20px}
+  .origin,.family,.day{display:block}
+  .origin img{height:auto;aspect-ratio:4/5;object-position:58% 50%}
+  .origin .text{padding:32px var(--edge) 0}
+  .family{padding-block:88px}
+  .family figure{margin-top:40px}
+  .family .text{padding-right:0}
+  .with-kelly img{aspect-ratio:4/3}
+  .day img{min-height:0;aspect-ratio:1;height:auto}
+  .day .text{padding-block:44px 60px}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
